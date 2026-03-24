@@ -1,0 +1,160 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-base: #000000;
+    --bg-panel: #0a0a0a;
+    --border: #1f1f1f;
+    --text-main: #d4d4d4;
+    --text-muted: #737373;
+    --bbg-amber: #ff9900;
+    --bbg-blue: #4da6ff;
+    --bbg-green: #00cc66;
+    --bbg-red: #ff3333;
+  }
+
+  body {
+    background-color: var(--bg-base);
+    color: var(--text-main);
+    font-size: 13px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    margin: 0;
+    padding: 0;
+  }
+  
+  /* Custom scrollbar for terminal look */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--bg-base);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #333;
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #555;
+  }
+}
+
+/* Professional Financial Terminal Classes */
+.panel {
+  background-color: var(--bg-panel);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+}
+
+.panel-header {
+  background-color: #141414;
+  border-bottom: 1px solid var(--border);
+  padding: 6px 12px;
+  font-weight: 600;
+  font-size: 12px;
+  color: var(--bbg-amber);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.data-table th {
+  text-align: left;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border);
+  color: var(--bbg-blue);
+  font-weight: 500;
+  font-size: 11px;
+  text-transform: uppercase;
+}
+
+.data-table td {
+  padding: 8px 12px;
+  border-bottom: 1px solid #111;
+  font-size: 12px;
+  color: var(--text-main);
+}
+
+.data-table tr:hover td {
+  background-color: #111;
+}
+
+.bbg-input {
+  background: #000;
+  border: 1px solid var(--border);
+  color: var(--bbg-amber);
+  padding: 6px 10px;
+  font-size: 12px;
+  width: 100%;
+  transition: border-color 0.2s;
+}
+
+.bbg-input:focus {
+  outline: none;
+  border-color: var(--bbg-blue);
+}
+
+/* Fix for date and select inputs to ensure dark background */
+input[type="date"].bbg-input::-webkit-calendar-picker-indicator {
+  filter: invert(1) sepia(100%) saturate(500%) hue-rotate(350deg);
+  cursor: pointer;
+}
+select.bbg-input {
+  appearance: none;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff9900' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right 8px center;
+  background-size: 12px;
+  padding-right: 28px;
+}
+select.bbg-input option {
+  background-color: #000;
+  color: var(--bbg-amber);
+}
+
+.bbg-btn {
+  background: #141414;
+  border: 1px solid var(--border);
+  color: var(--text-main);
+  padding: 6px 16px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.bbg-btn:hover {
+  background: var(--bbg-blue);
+  color: #000;
+  border-color: var(--bbg-blue);
+}
+
+.bbg-btn-primary {
+  background: var(--bbg-amber);
+  color: #000;
+  border-color: var(--bbg-amber);
+  font-weight: 600;
+}
+
+.bbg-btn-primary:hover {
+  background: #e68a00;
+  border-color: #e68a00;
+}
+
+.text-pos { color: var(--bbg-green); }
+.text-neg { color: var(--bbg-red); }
+.text-hl { color: var(--bbg-amber); }
+.text-sec { color: var(--bbg-blue); }

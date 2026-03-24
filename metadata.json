@@ -1,0 +1,5 @@
+{
+  "name": "Terminal Finance",
+  "description": "A personal financial planning app with a Bloomberg terminal aesthetic.",
+  "requestFramePermissions": []
+}
